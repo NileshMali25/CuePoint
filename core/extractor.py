@@ -1,0 +1,50 @@
+#Actionable-items,decisions,questions
+
+from langchain.chat_models import init_chat_model
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+def get_llm():
+    return init_chat_model(
+        model="openai/gpt-oss-120b",
+        model_provider='groq',
+        temperature=0.2,
+    )
+
+def build_chain(system_prompt:str):
+    llm=get_llm()
+    return (
+        ChatPromptTemplate.from_messages(
+            [
+                ("system", system_prompt),
+                ("human", "{text}"),
+            ]
+        ) | llm | StrOutputParser()
+    )
+    
+def extract_action_items(transcript:str)->str:
+    chain=build_chain(
+        "You are an expert meeting analyst. From the meeting transcript, "
+        "extract all action items. For each provide:\n"
+        "- Task description\n"
+        "- Owner (who is responsible)\n"
+        "- Deadline (if mentioned, else write 'Not specified')\n\n"
+        "Format as a numbered list. If none found say 'No action items found.'"
+    )
+    return chain.invoke({"text": transcript})
+
+def extract_decisions(transcript:str)->str:
+    chain=build_chain(
+        "You are an expert meeting analyst. From the meeting transcript, "
+        "extract all key decisions made. Format as a numbered list. "
+        "If none found say 'No key decisions found.'"
+    )
+    return chain.invoke({"text": transcript})
+
+def extract_questions(transcript:str)->str:
+    chain=build_chain(
+          "From the meeting transcript, extract all unresolved questions "
+        "or topics needing follow-up. Format as a numbered list. "
+        "If none found say 'No open questions found.'"
+    )
+    return chain.invoke({"text": transcript})
