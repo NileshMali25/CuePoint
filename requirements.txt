@@ -21,6 +21,11 @@ langchain-core>=0.2.0
 langchain-community>=0.2.0
 langchain-groq>=0.1.0             # LangChain wrapper for Groq API
 
+# ── Web API ──────────────────────────────────────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
 # ── RAG Pipeline ──────────────────────────────────────────────────────────────
 chromadb>=0.5.0                   # Local vector store
 langchain-chroma>=0.1.0           # LangChain integration for Chroma
