@@ -4,6 +4,16 @@ CuePoint turns video and audio recordings into searchable meeting notes.
 
 **Live demo:** [cuepoint-ceue.onrender.com](https://cuepoint-ceue.onrender.com/)
 
+## Screenshots
+
+### Landing page
+
+![CuePoint landing page](docs/images/cuepoint-home.png)
+
+### Video analysis and chat
+
+![CuePoint video analysis and chat workspace](docs/images/cuepoint-workspace.png)
+
 ## Features
 
 - Process YouTube links and uploaded audio/video recordings.
